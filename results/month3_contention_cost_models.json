@@ -1,0 +1,148 @@
+{
+  "timestamp_utc": "2026-12-08T16:49:14.390519+00:00",
+  "iters": 40,
+  "tier_keys": [
+    "tier1_light",
+    "tier2_medium",
+    "tier3_heavy"
+  ],
+  "cost_models": {
+    "low": {
+      "regime": "low",
+      "gpu_util_pct": 66.41,
+      "cpu_util_pct": 30.68,
+      "vram_free_ratio": 0.75,
+      "lat_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "energy_j": [
+        0.43167,
+        0.57871,
+        1.63301
+      ]
+    },
+    "medium": {
+      "regime": "medium",
+      "gpu_util_pct": 79.34,
+      "cpu_util_pct": 31.29,
+      "vram_free_ratio": 0.75,
+      "lat_scale": [
+        1.4135,
+        1.5424,
+        1.1749
+      ],
+      "energy_j": [
+        0.77295,
+        0.9159,
+        1.98021
+      ]
+    },
+    "high": {
+      "regime": "high",
+      "gpu_util_pct": 90.33,
+      "cpu_util_pct": 45.18,
+      "vram_free_ratio": 0.75,
+      "lat_scale": [
+        3.2101,
+        3.0889,
+        2.7492
+      ],
+      "energy_j": [
+        1.74501,
+        2.03848,
+        4.69618
+      ]
+    }
+  },
+  "raw": {
+    "low": {
+      "tier1_light": {
+        "model_name": "yolo11s",
+        "mean_ms": 28.734,
+        "p95_ms": 46.459,
+        "energy_j": 0.43167,
+        "gpu_util_mean_pct": 42.1,
+        "cpu_util_mean_pct": 43.23,
+        "gpu_power_mean_w": 15.03
+      },
+      "tier2_medium": {
+        "model_name": "yolo11m",
+        "mean_ms": 31.507,
+        "p95_ms": 42.711,
+        "energy_j": 0.57871,
+        "gpu_util_mean_pct": 70.45,
+        "cpu_util_mean_pct": 21.08,
+        "gpu_power_mean_w": 18.4
+      },
+      "tier3_heavy": {
+        "model_name": "yolo11x",
+        "mean_ms": 75.181,
+        "p95_ms": 83.717,
+        "energy_j": 1.63301,
+        "gpu_util_mean_pct": 86.69,
+        "cpu_util_mean_pct": 27.72,
+        "gpu_power_mean_w": 21.74
+      }
+    },
+    "medium": {
+      "tier1_light": {
+        "model_name": "yolo11s",
+        "mean_ms": 40.615,
+        "p95_ms": 49.48,
+        "energy_j": 0.77295,
+        "gpu_util_mean_pct": 65.5,
+        "cpu_util_mean_pct": 27.66,
+        "gpu_power_mean_w": 18.9
+      },
+      "tier2_medium": {
+        "model_name": "yolo11m",
+        "mean_ms": 48.595,
+        "p95_ms": 60.67,
+        "energy_j": 0.9159,
+        "gpu_util_mean_pct": 80.67,
+        "cpu_util_mean_pct": 30.28,
+        "gpu_power_mean_w": 18.7
+      },
+      "tier3_heavy": {
+        "model_name": "yolo11x",
+        "mean_ms": 88.329,
+        "p95_ms": 102.0,
+        "energy_j": 1.98021,
+        "gpu_util_mean_pct": 91.85,
+        "cpu_util_mean_pct": 35.93,
+        "gpu_power_mean_w": 22.34
+      }
+    },
+    "high": {
+      "tier1_light": {
+        "model_name": "yolo11s",
+        "mean_ms": 92.238,
+        "p95_ms": 158.228,
+        "energy_j": 1.74501,
+        "gpu_util_mean_pct": 79.84,
+        "cpu_util_mean_pct": 55.51,
+        "gpu_power_mean_w": 18.8
+      },
+      "tier2_medium": {
+        "model_name": "yolo11m",
+        "mean_ms": 97.323,
+        "p95_ms": 120.143,
+        "energy_j": 2.03848,
+        "gpu_util_mean_pct": 94.15,
+        "cpu_util_mean_pct": 39.2,
+        "gpu_power_mean_w": 20.71
+      },
+      "tier3_heavy": {
+        "model_name": "yolo11x",
+        "mean_ms": 206.686,
+        "p95_ms": 244.007,
+        "energy_j": 4.69618,
+        "gpu_util_mean_pct": 97.0,
+        "cpu_util_mean_pct": 40.82,
+        "gpu_power_mean_w": 22.67
+      }
+    }
+  }
+}

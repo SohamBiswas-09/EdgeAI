@@ -43,3 +43,19 @@ Chronological record of verified hardware telemetry, benchmark results, and data
 | `low` | 37.71 | 55.22 | 43.1% | 15.71 W |
 | `medium` | 43.17 | 57.28 | 63.2% | 17.04 W |
 | `high` | 74.63 | 94.45 | 87.7% | 19.63 W |
+
+---
+
+## Month 3 — Contention Cost Profiling & 5-Seed Policy Evaluation (`v0.3-month3-routing-policies`)
+
+### 3.1 Measured Per-Tier Contention Scaling (RTX 3050, 40 timed iters each)
+| Tier | Low Latency / Energy | Medium Latency / Energy | High Latency / Energy |
+| :--- | :---: | :---: | :---: |
+| `yolo11s` (T1) | 28.73 ms / 0.432 J | 40.62 ms / 0.773 J (1.41×) | 92.24 ms / 1.745 J (3.21×) |
+| `yolo11m` (T2) | 31.51 ms / 0.579 J | 48.59 ms / 0.916 J (1.54×) | 97.32 ms / 2.039 J (3.09×) |
+| `yolo11x` (T3) | 75.18 ms / 1.633 J | 88.33 ms / 1.980 J (1.17×) | 206.69 ms / 4.696 J (2.75×) |
+
+### 3.2 Key 5-Seed Balanced Operating Point Findings (`results/month3_pareto_summary.csv`)
+- **Contention-Blind Cascading Fails Under Load:** `Content_Only_Cascade` (NoScope/AppealNet-style) incurs double-execution latency ($L_1 + L_k$), reaching `95.1 ms` (26.0% SLO violations) under `low` contention and collapsing to **`291.1 ms` mean / `718.6 ms` P95 / `3.93 J` / `U = -0.8687`** under `high` contention (worse than static `yolo11x`).
+- **Resource-Aware Policies Protect Latency & Energy Under Contention:** Under `high` contention, `Resource_Only`, `E3_Rule_Joint`, `E4_Supervised_PreRoute`, and `E4_Supervised_HybridCascade` automatically route 97–100% of frames to Tier 1, cutting energy by **63%** (`4.70 J -> 1.75 J`) and latency by **~28%** (`231.5 ms -> 163–166 ms`) vs. static `yolo11x`.
+- **Honest Overhead & Predictability Audit:** Switching LightGBM to C++ `booster_.predict()` cut ~3.1 ms/frame of sklearn wrapper overhead. `E4_Supervised_PreRoute` consistently beat `Random_Stratified` on Frame F1 (`+0.0029` low, `+0.0055` medium) and beat static `yolo11s` and `yolo11x` on utility, while leaving a substantial gap to the Offline Oracle (`U = +0.4214` vs. `+0.3708` in low)—motivating larger training splits (full 5,000 COCO images) and online contextual bandits (Month 4).
