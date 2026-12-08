@@ -83,3 +83,33 @@ Chronological record of verified hardware telemetry, benchmark results, and data
 2. **Live Telemetry Beats Cold-Start Exploration:** When live NVML contention telemetry is available, `E3_Rule_Joint` (`+0.1530`) and `E4_Supervised_LiveCost` (`+0.1479`) adapt instantaneously on frame 1 of an unseen spike without paying bandit exploration regret.
 3. **Unconditional Online Teacher Auditing Hurts Under Contention:** Running 10% Tier-3 audits during the unseen severe spike (`E5a_DLinUCB_Audit10pct`, `U=+0.0316`) adds `+17.4 ms` and `+0.365 J/frame`, demonstrating that online auditing must be contention-gated (executed only during idle/low load).
 4. **RL Feasibility Verdict:** Full Deep RL (`PPO`/`DQN`) is **not justified** for per-frame model selection here—even sample-efficient linear bandits incur noticeable exploration regret over 300-frame shifts, and there is no multi-step MDP state coupling that justifies Deep RL's sample complexity.
+
+---
+
+## Month 5 — Live End-to-End GPU Validation, Domain Shift & Publication Figures (`v0.5-month5-full-eval`)
+
+### 5.1 Live VRAM-Resident 3-Tier End-to-End Validation (100 Held-Out COCO `val2017` Images, RTX 3050)
+All 3 tiers (`yolo11s`, `yolo11m`, `yolo11x`) remained simultaneously resident in VRAM (`391–637 MB` peak PyTorch allocated out of `4096 MB`). All latencies include pre-analysis + policy decision + synchronized GPU inference.
+
+| Policy | Low Contention: `mAP@50:95` / Lat / Energy / Mix | High Contention: `mAP@50:95` / Lat / Energy / Mix |
+| :--- | :---: | :---: |
+| `E1_Fixed_T1 (yolo11s)` | `0.5505` / `53.4 ms` / `0.772 J` / `[100/0/0]` | `0.5505` / `70.8 ms` / `1.369 J` / `[100/0/0]` |
+| `E2b_Fixed_T2 (yolo11m)` | `0.6073` / `47.4 ms` / `0.759 J` / `[0/100/0]` | `0.6073` / `161.7 ms` / `3.213 J` / `[0/100/0]` |
+| `E2_Fixed_T3 (yolo11x)` | `0.6039` / `69.2 ms` / `1.292 J` / `[0/0/100]` | `0.6039` / `248.0 ms` / `5.373 J` / `[0/0/100]` |
+| `E3_Rule_Joint` | `0.6025` / `33.7 ms` / `0.575 J` / `[9/91/0]` | `0.5662` / `172.5 ms` / `3.464 J` / `[70/30/0]` |
+| `E4_Supervised_PreRoute` | **`0.5913` / `29.7 ms` / `0.454 J` / `[56/44/0]`** | **`0.5564` / `110.2 ms` / `2.215 J` / `[98/2/0]`** |
+| `E5a_LinUCB_Online` | `0.5530` / `31.5 ms` / `0.457 J` / `[92/1/7]` | `0.5910` / `156.3 ms` / `3.136 J` / `[50/47/3]` |
+
+### 5.2 Zero-Shot Generalization Under Unseen Visual Domain Shifts (100 Held-Out Images, Live Low Contention)
+| Domain Shift | `E1 (yolo11s)` mAP / E | `E2 (yolo11x)` mAP / E | `E3_Rule_Joint` mAP / E | `E4_Supervised_PreRoute` mAP / E |
+| :--- | :---: | :---: | :---: | :---: |
+| `clean` | `0.5505` / `0.498 J` | `0.6039` / `1.307 J` | `0.6073` / `0.994 J` | `0.5921` / `0.815 J` |
+| `low_light` | `0.4333` / `0.700 J` | `0.5000` / `1.415 J` | `0.4674` / `0.746 J` | `0.4390` / `0.731 J` |
+| `motion_blur` | `0.3372` / `0.613 J` | `0.4349` / `1.669 J` | `0.3877` / `0.742 J` | `0.3658` / `1.045 J` |
+| `fog_haze` | `0.5642` / `0.669 J` | `0.6089` / `1.801 J` | `0.6002` / `0.770 J` | `0.5914` / `0.739 J` |
+
+### 5.3 Publication Figures Generated (`results/figures/`, 300 DPI)
+- `fig1_pareto_frontiers.png` — Accuracy–Latency & Accuracy–Energy Pareto frontiers across contention regimes
+- `fig2_complexity_correlations.png` — Pre-inference vs. Post-Tier-1 Spearman rank correlations
+- `fig3_nonstationary_phases.png` — Per-phase utility across `low` → `unseen_severe_spike` → `medium` → `high`
+- `fig4_live_e2e_domain_shift.png` — Live RTX 3050 energy under contention + zero-shot visual domain shift mAP
