@@ -59,3 +59,27 @@ Chronological record of verified hardware telemetry, benchmark results, and data
 - **Contention-Blind Cascading Fails Under Load:** `Content_Only_Cascade` (NoScope/AppealNet-style) incurs double-execution latency ($L_1 + L_k$), reaching `95.1 ms` (26.0% SLO violations) under `low` contention and collapsing to **`291.1 ms` mean / `718.6 ms` P95 / `3.93 J` / `U = -0.8687`** under `high` contention (worse than static `yolo11x`).
 - **Resource-Aware Policies Protect Latency & Energy Under Contention:** Under `high` contention, `Resource_Only`, `E3_Rule_Joint`, `E4_Supervised_PreRoute`, and `E4_Supervised_HybridCascade` automatically route 97–100% of frames to Tier 1, cutting energy by **63%** (`4.70 J -> 1.75 J`) and latency by **~28%** (`231.5 ms -> 163–166 ms`) vs. static `yolo11x`.
 - **Honest Overhead & Predictability Audit:** Switching LightGBM to C++ `booster_.predict()` cut ~3.1 ms/frame of sklearn wrapper overhead. `E4_Supervised_PreRoute` consistently beat `Random_Stratified` on Frame F1 (`+0.0029` low, `+0.0055` medium) and beat static `yolo11s` and `yolo11x` on utility, while leaving a substantial gap to the Offline Oracle (`U = +0.4214` vs. `+0.3708` in low)—motivating larger training splits (full 5,000 COCO images) and online contextual bandits (Month 4).
+
+---
+
+## Month 4 — Online Contextual Bandits & Non-Stationary Contention Audit (`v0.4-month4-bandit-adaptation`)
+
+### 4.1 1,200-Frame Non-Stationary Stream (4 Phases: `low` → `unseen_severe_spike` → `medium` → `high`, 5-Seed Mean)
+| Policy | Mean Utility | Cum. Regret | Unseen Spike Utility | Mean F1 | Mean Lat (ms) | Mean Energy (J) | Decide (ms) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Oracle_UpperBound` | `+0.2306` | `0.0` | `+0.1114` | `0.7678` | `92.5` | `1.353` | `0.000` |
+| `E1_Fixed_T1` | `+0.1544` | `91.5` | `+0.0508` | `0.7117` | `100.6` | `1.225` | `0.000` |
+| `E3_Rule_Joint` | `+0.1530` | `93.2` | `+0.0462` | `0.7174` | `103.2` | `1.262` | `0.001` |
+| `E4_Supervised_LiveCost` | `+0.1479` | `99.3` | `+0.0453` | `0.7166` | `105.0` | `1.263` | `0.326` |
+| `E5a_LinUCB_Full` | `+0.1401` | `108.7` | `+0.0061` | `0.7280` | `107.7` | `1.368` | `0.050` |
+| `E5a_DLinUCB_Full` | `+0.1349` | `114.8` | `-0.0130` | `0.7292` | `108.7` | `1.395` | `0.044` |
+| `E2b_Fixed_T2` | `+0.1197` | `133.2` | `-0.0712` | `0.7413` | `113.6` | `1.521` | `0.000` |
+| `E4_Supervised_StaleCost` | `+0.1187` | `134.3` | `-0.0425` | `0.7245` | `111.4` | `1.391` | `0.340` |
+| `E5a_DLinUCB_Audit10pct` | `+0.0316` | `238.8` | `-0.1616` | `0.7321` | `126.1` | `1.760` | `0.057` |
+| `E2_Fixed_T3` | `-0.2911` | `626.1` | `-0.9881` | `0.7627` | `176.9` | `3.427` | `0.000` |
+
+### 4.2 Key Month 4 Empirical Findings & RL Feasibility Verdict
+1. **Online Bandits Beat Stale Offline Models with 7× Lower Overhead:** `E5a_LinUCB_Full` (`U=+0.1401`, `Dec=0.050 ms`) outperforms `E4_Supervised_StaleCost` (`U=+0.1187`) and static `yolo11m`/`yolo11x` while raising F1 over `E1` by `+0.0163`.
+2. **Live Telemetry Beats Cold-Start Exploration:** When live NVML contention telemetry is available, `E3_Rule_Joint` (`+0.1530`) and `E4_Supervised_LiveCost` (`+0.1479`) adapt instantaneously on frame 1 of an unseen spike without paying bandit exploration regret.
+3. **Unconditional Online Teacher Auditing Hurts Under Contention:** Running 10% Tier-3 audits during the unseen severe spike (`E5a_DLinUCB_Audit10pct`, `U=+0.0316`) adds `+17.4 ms` and `+0.365 J/frame`, demonstrating that online auditing must be contention-gated (executed only during idle/low load).
+4. **RL Feasibility Verdict:** Full Deep RL (`PPO`/`DQN`) is **not justified** for per-frame model selection here—even sample-efficient linear bandits incur noticeable exploration regret over 300-frame shifts, and there is no multi-step MDP state coupling that justifies Deep RL's sample complexity.

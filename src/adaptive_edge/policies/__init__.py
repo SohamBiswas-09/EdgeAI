@@ -17,6 +17,7 @@ from .baselines import (
     RuleBasedJointPolicy,
     StaticPolicy,
 )
+from .bandit import DiscountedLinUCBPolicy, LinUCBPolicy, extract_bandit_context
 from .supervised import SupervisedHybridCascadeRouter, SupervisedPreRouter
 
 __all__ = [
@@ -35,4 +36,7 @@ __all__ = [
     "RuleBasedJointPolicy",
     "SupervisedPreRouter",
     "SupervisedHybridCascadeRouter",
+    "LinUCBPolicy",
+    "DiscountedLinUCBPolicy",
+    "extract_bandit_context",
 ]
