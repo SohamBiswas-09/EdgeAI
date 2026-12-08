@@ -1,0 +1,79 @@
+{
+  "timestamp_utc": "2026-12-08T16:34:54.117686+00:00",
+  "model": "yolo11s.pt",
+  "iters": 60,
+  "profiles": [
+    {
+      "profile": "low",
+      "latency_ms": {
+        "mean": 37.713,
+        "p50": 34.351,
+        "p95": 55.221
+      },
+      "telemetry": {
+        "duration_s": 2.2652120999991894,
+        "num_samples": 38,
+        "cpu_util_mean_pct": 42.25526315789474,
+        "cpu_util_peak_pct": 80.4,
+        "gpu_util_mean_pct": 43.13157894736842,
+        "gpu_util_peak_pct": 57.0,
+        "vram_used_peak_mb": 1658.8671875,
+        "gpu_power_mean_w": 15.70676315789474,
+        "gpu_power_peak_w": 16.995,
+        "gpu_energy_total_j": 35.70516794001498,
+        "gpu_temp_start_c": 59.0,
+        "gpu_temp_end_c": 60.0,
+        "gpu_temp_peak_c": 60.0,
+        "gpu_clock_mean_mhz": 885.0
+      }
+    },
+    {
+      "profile": "medium",
+      "latency_ms": {
+        "mean": 43.169,
+        "p50": 43.593,
+        "p95": 57.278
+      },
+      "telemetry": {
+        "duration_s": 2.5944421000313014,
+        "num_samples": 44,
+        "cpu_util_mean_pct": 27.29318181818182,
+        "cpu_util_peak_pct": 68.2,
+        "gpu_util_mean_pct": 63.22727272727273,
+        "gpu_util_peak_pct": 68.0,
+        "vram_used_peak_mb": 1706.6796875,
+        "gpu_power_mean_w": 17.042886363636367,
+        "gpu_power_peak_w": 19.444,
+        "gpu_energy_total_j": 44.460732525517585,
+        "gpu_temp_start_c": 59.0,
+        "gpu_temp_end_c": 59.0,
+        "gpu_temp_peak_c": 60.0,
+        "gpu_clock_mean_mhz": 883.4545454545455
+      }
+    },
+    {
+      "profile": "high",
+      "latency_ms": {
+        "mean": 74.633,
+        "p50": 67.873,
+        "p95": 94.449
+      },
+      "telemetry": {
+        "duration_s": 4.5725982000585645,
+        "num_samples": 76,
+        "cpu_util_mean_pct": 32.36184210526316,
+        "cpu_util_peak_pct": 58.0,
+        "gpu_util_mean_pct": 87.73684210526316,
+        "gpu_util_peak_pct": 93.0,
+        "vram_used_peak_mb": 1778.6796875,
+        "gpu_power_mean_w": 19.628052631578946,
+        "gpu_power_peak_w": 21.805,
+        "gpu_energy_total_j": 90.30327007560469,
+        "gpu_temp_start_c": 59.0,
+        "gpu_temp_end_c": 59.0,
+        "gpu_temp_peak_c": 60.0,
+        "gpu_clock_mean_mhz": 885.0
+      }
+    }
+  ]
+}

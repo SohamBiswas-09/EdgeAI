@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software or experimental benchmark in academic work, please cite it as below."
+title: "Resource-Aware Adaptive Inference for Edge Intelligence Using Dynamic Model Selection"
+authors:
+  - family-names: "Biswas"
+    given-names: "Soham"
+repository-code: "https://github.com/SohamBiswas-09/EdgeAI"
+license: MIT
+version: "0.2.0"
+date-released: "2026-12-08"

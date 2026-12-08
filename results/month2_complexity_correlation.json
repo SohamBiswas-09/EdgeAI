@@ -1,0 +1,308 @@
+{
+  "timestamp_utc": "2026-12-08T16:35:39.958396+00:00",
+  "num_images": 500,
+  "extract_latency_ms": {
+    "mean": 1.5829,
+    "p50": 1.444,
+    "p95": 2.0479,
+    "p99": 5.7666,
+    "under_2ms_p95": false
+  },
+  "tier_gap_distribution": {
+    "pct_frames_t1_within_0.01_of_t3": 54.0,
+    "pct_frames_t3_gains_at_least_0.10": 29.8,
+    "mean_gain_t3_vs_t1": 0.05707
+  },
+  "pre_inference_spearman": {
+    "edge_density": {
+      "q_t1": {
+        "rho": -0.142,
+        "p_value": 0.001456
+      },
+      "gain_t3_vs_t1": {
+        "rho": 0.1019,
+        "p_value": 0.022631
+      },
+      "gain_t2_vs_t1": {
+        "rho": 0.1177,
+        "p_value": 0.00842
+      },
+      "num_gt": {
+        "rho": 0.2265,
+        "p_value": 0.0
+      }
+    },
+    "sobel_mean": {
+      "q_t1": {
+        "rho": -0.2171,
+        "p_value": 1e-06
+      },
+      "gain_t3_vs_t1": {
+        "rho": 0.1115,
+        "p_value": 0.01258
+      },
+      "gain_t2_vs_t1": {
+        "rho": 0.129,
+        "p_value": 0.003868
+      },
+      "num_gt": {
+        "rho": 0.3155,
+        "p_value": 0.0
+      }
+    },
+    "sobel_std": {
+      "q_t1": {
+        "rho": -0.2381,
+        "p_value": 0.0
+      },
+      "gain_t3_vs_t1": {
+        "rho": 0.1005,
+        "p_value": 0.024668
+      },
+      "gain_t2_vs_t1": {
+        "rho": 0.0915,
+        "p_value": 0.040889
+      },
+      "num_gt": {
+        "rho": 0.2968,
+        "p_value": 0.0
+      }
+    },
+    "laplacian_var": {
+      "q_t1": {
+        "rho": -0.1803,
+        "p_value": 5e-05
+      },
+      "gain_t3_vs_t1": {
+        "rho": 0.1136,
+        "p_value": 0.01102
+      },
+      "gain_t2_vs_t1": {
+        "rho": 0.1104,
+        "p_value": 0.013479
+      },
+      "num_gt": {
+        "rho": 0.2762,
+        "p_value": 0.0
+      }
+    },
+    "shannon_entropy": {
+      "q_t1": {
+        "rho": -0.185,
+        "p_value": 3.1e-05
+      },
+      "gain_t3_vs_t1": {
+        "rho": 0.1036,
+        "p_value": 0.020537
+      },
+      "gain_t2_vs_t1": {
+        "rho": 0.0824,
+        "p_value": 0.065706
+      },
+      "num_gt": {
+        "rho": 0.2859,
+        "p_value": 0.0
+      }
+    },
+    "brightness_mean": {
+      "q_t1": {
+        "rho": 0.1145,
+        "p_value": 0.010416
+      },
+      "gain_t3_vs_t1": {
+        "rho": -0.0014,
+        "p_value": 0.974743
+      },
+      "gain_t2_vs_t1": {
+        "rho": -0.0289,
+        "p_value": 0.519806
+      },
+      "num_gt": {
+        "rho": -0.0877,
+        "p_value": 0.050118
+      }
+    },
+    "contrast_std": {
+      "q_t1": {
+        "rho": -0.1442,
+        "p_value": 0.001225
+      },
+      "gain_t3_vs_t1": {
+        "rho": 0.0876,
+        "p_value": 0.050194
+      },
+      "gain_t2_vs_t1": {
+        "rho": 0.0713,
+        "p_value": 0.111481
+      },
+      "num_gt": {
+        "rho": 0.2116,
+        "p_value": 2e-06
+      }
+    },
+    "grid_edge_std": {
+      "q_t1": {
+        "rho": 0.0921,
+        "p_value": 0.039491
+      },
+      "gain_t3_vs_t1": {
+        "rho": 0.0642,
+        "p_value": 0.151941
+      },
+      "gain_t2_vs_t1": {
+        "rho": 0.012,
+        "p_value": 0.789216
+      },
+      "num_gt": {
+        "rho": -0.0383,
+        "p_value": 0.392856
+      }
+    },
+    "grid_active_ratio": {
+      "q_t1": {
+        "rho": -0.2134,
+        "p_value": 1e-06
+      },
+      "gain_t3_vs_t1": {
+        "rho": 0.0534,
+        "p_value": 0.233005
+      },
+      "gain_t2_vs_t1": {
+        "rho": 0.0766,
+        "p_value": 0.087256
+      },
+      "num_gt": {
+        "rho": 0.2147,
+        "p_value": 1e-06
+      }
+    },
+    "aspect_ratio": {
+      "q_t1": {
+        "rho": -0.0063,
+        "p_value": 0.887775
+      },
+      "gain_t3_vs_t1": {
+        "rho": 0.012,
+        "p_value": 0.789135
+      },
+      "gain_t2_vs_t1": {
+        "rho": -0.0392,
+        "p_value": 0.381857
+      },
+      "num_gt": {
+        "rho": 0.0896,
+        "p_value": 0.045268
+      }
+    },
+    "log_pixel_area": {
+      "q_t1": {
+        "rho": -0.0387,
+        "p_value": 0.387395
+      },
+      "gain_t3_vs_t1": {
+        "rho": 0.0444,
+        "p_value": 0.321931
+      },
+      "gain_t2_vs_t1": {
+        "rho": 0.0313,
+        "p_value": 0.485352
+      },
+      "num_gt": {
+        "rho": 0.0203,
+        "p_value": 0.65042
+      }
+    }
+  },
+  "post_tier1_spearman": {
+    "t1_num_pred": {
+      "q_t1": {
+        "rho": -0.2897,
+        "p_value": 0.0
+      },
+      "gain_t3_vs_t1": {
+        "rho": 0.1163,
+        "p_value": 0.009229
+      },
+      "gain_t2_vs_t1": {
+        "rho": 0.1142,
+        "p_value": 0.010617
+      },
+      "num_gt": {
+        "rho": 0.9008,
+        "p_value": 0.0
+      }
+    },
+    "t1_conf_mean": {
+      "q_t1": {
+        "rho": 0.5818,
+        "p_value": 0.0
+      },
+      "gain_t3_vs_t1": {
+        "rho": -0.2103,
+        "p_value": 2e-06
+      },
+      "gain_t2_vs_t1": {
+        "rho": -0.1956,
+        "p_value": 1.1e-05
+      },
+      "num_gt": {
+        "rho": -0.4727,
+        "p_value": 0.0
+      }
+    },
+    "t1_conf_min": {
+      "q_t1": {
+        "rho": 0.4961,
+        "p_value": 0.0
+      },
+      "gain_t3_vs_t1": {
+        "rho": -0.2104,
+        "p_value": 2e-06
+      },
+      "gain_t2_vs_t1": {
+        "rho": -0.2102,
+        "p_value": 2e-06
+      },
+      "num_gt": {
+        "rho": -0.6003,
+        "p_value": 0.0
+      }
+    },
+    "t1_conf_std": {
+      "q_t1": {
+        "rho": -0.3572,
+        "p_value": 0.0
+      },
+      "gain_t3_vs_t1": {
+        "rho": 0.1876,
+        "p_value": 2.4e-05
+      },
+      "gain_t2_vs_t1": {
+        "rho": 0.2231,
+        "p_value": 0.0
+      },
+      "num_gt": {
+        "rho": 0.4478,
+        "p_value": 0.0
+      }
+    },
+    "t1_small_box_ratio": {
+      "q_t1": {
+        "rho": -0.2211,
+        "p_value": 1e-06
+      },
+      "gain_t3_vs_t1": {
+        "rho": 0.1173,
+        "p_value": 0.008647
+      },
+      "gain_t2_vs_t1": {
+        "rho": 0.1098,
+        "p_value": 0.014005
+      },
+      "num_gt": {
+        "rho": 0.4781,
+        "p_value": 0.0
+      }
+    }
+  }
+}
