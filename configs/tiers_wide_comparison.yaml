@@ -1,0 +1,47 @@
+# Wide Candidate Tier Spread Comparison
+# Evaluates both model-size scaling (n -> s -> m -> l -> x) and resolution scaling (n@320)
+# to select a 3-tier bank with a clear latency and energy staircase on RTX 3050 (4 GB).
+
+experiment:
+  seed: 42
+  device: "cuda:0"
+  imgsz: 640
+  half: true
+  warmup_iters: 30
+  benchmark_iters: 150
+  cooldown_seconds: 5
+  nvml_poll_hz: 20
+
+tiers:
+  yolo11n_320:
+    name: "yolo11n@320"
+    weights: "yolo11n.pt"
+    imgsz: 320
+    role: "ultra_lightweight"
+  yolo11n_640:
+    name: "yolo11n@640"
+    weights: "yolo11n.pt"
+    imgsz: 640
+    role: "lightweight"
+  yolo11s_640:
+    name: "yolo11s@640"
+    weights: "yolo11s.pt"
+    imgsz: 640
+    role: "small"
+  yolo11m_640:
+    name: "yolo11m@640"
+    weights: "yolo11m.pt"
+    imgsz: 640
+    role: "medium"
+  yolo11l_640:
+    name: "yolo11l@640"
+    weights: "yolo11l.pt"
+    imgsz: 640
+    role: "large"
+  yolo11x_640:
+    name: "yolo11x@640"
+    weights: "yolo11x.pt"
+    imgsz: 640
+    role: "extra_large"
+
+vram_budget_mb: 4096

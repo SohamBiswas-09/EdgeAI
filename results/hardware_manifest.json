@@ -1,0 +1,35 @@
+{
+  "timestamp_utc": "2026-12-08T15:48:54.186828+00:00",
+  "os": "Windows-10-10.0.26300-SP0",
+  "python_version": "3.11.15",
+  "cpu_physical_cores": 8,
+  "cpu_logical_cores": 16,
+  "ram_total_gb": 15.42,
+  "torch_version": "2.6.0+cu124",
+  "torch_cuda_version": "12.4",
+  "ultralytics_version": "8.4.230",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "gpu_vram_mb": 4095.5,
+  "gpu_sm_count": 16,
+  "gpu_compute_capability": "8.6",
+  "nvml_snapshot": {
+    "timestamp_s": 1547940.4445871,
+    "cpu_util_pct": 37.9,
+    "ram_used_mb": 12275.88671875,
+    "ram_available_mb": 3515.2265625,
+    "gpu_available": true,
+    "gpu_util_pct": 24.0,
+    "vram_used_mb": 751.890625,
+    "vram_total_mb": 4096.0,
+    "vram_free_mb": 3344.109375,
+    "gpu_power_w": 9.081,
+    "gpu_power_limit_w": 72.734,
+    "gpu_temp_c": 56.0,
+    "gpu_clock_mhz": 412.0
+  },
+  "monitor_read_overhead_ms": {
+    "mean": 0.00047,
+    "p95": 0.0006
+  }
+}

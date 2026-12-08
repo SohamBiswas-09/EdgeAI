@@ -1,0 +1,25 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Data, weights, and large outputs
+data/
+weights/
+*.pt
+*.onnx
+*.engine
+results/raw/
+results/.ultralytics/
+runs/
+
+# OS / IDE / Agent tooling
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.agents/
+skills-lock.json

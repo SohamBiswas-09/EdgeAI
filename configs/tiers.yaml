@@ -1,0 +1,28 @@
+# Candidate Multi-Tier Object Detection Configuration
+# All models are evaluated at identical input resolution and precision for fair comparison.
+
+experiment:
+  seed: 42
+  device: "cuda:0"
+  imgsz: 640
+  half: true                # FP16 inference (standard on Ampere RTX 3050 Tensor Cores)
+  warmup_iters: 50
+  benchmark_iters: 300      # Sustained burst for latency percentiles & NVML energy integration
+  cooldown_seconds: 5       # Pause between tiers to limit thermal drift
+  nvml_poll_hz: 20          # Asynchronous NVML sampling rate (50 ms interval)
+
+tiers:
+  tier1_light:
+    name: "yolo11s"
+    weights: "yolo11s.pt"
+    role: "lightweight"
+  tier2_medium:
+    name: "yolo11m"
+    weights: "yolo11m.pt"
+    role: "medium"
+  tier3_heavy:
+    name: "yolo11x"
+    weights: "yolo11x.pt"
+    role: "heavyweight"
+
+vram_budget_mb: 4096        # RTX 3050 Laptop 4 GB VRAM reference ceiling

@@ -1,0 +1,52 @@
+[project]
+name = "adaptive-edge-ai"
+version = "0.1.0"
+description = "Resource-Aware Adaptive Inference for Edge Intelligence Using Dynamic Model Selection"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "torch>=2.5.0",
+    "torchvision>=0.20.0",
+    "ultralytics>=8.3.0",
+    "opencv-python>=4.10.0",
+    "numpy>=1.26.0,<2.3.0",
+    "scipy>=1.13.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+    "lightgbm>=4.3.0",
+    "nvidia-ml-py>=12.560.0",
+    "psutil>=6.0.0",
+    "pyyaml>=6.0.1",
+    "tqdm>=4.66.0",
+    "pycocotools>=2.0.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.6.0",
+]
+rl = [
+    "stable-baselines3>=2.3.0",
+    "gymnasium>=0.29.0",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+torchvision = { index = "pytorch-cu124" }
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/adaptive_edge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

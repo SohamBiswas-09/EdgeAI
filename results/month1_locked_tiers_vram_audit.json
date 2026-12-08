@@ -1,0 +1,151 @@
+{
+  "timestamp_utc": "2026-12-08T16:09:54.965585+00:00",
+  "config_path": "configs\\tiers.yaml",
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "experiment": {
+    "seed": 42,
+    "device": "cuda:0",
+    "imgsz": 640,
+    "half": true,
+    "warmup_iters": 50,
+    "benchmark_iters": 50,
+    "cooldown_seconds": 5,
+    "nvml_poll_hz": 20
+  },
+  "tiers": [
+    {
+      "tier_key": "tier1_light",
+      "model_name": "yolo11s",
+      "weights": "yolo11s.pt",
+      "role": "lightweight",
+      "imgsz": 640,
+      "half": true,
+      "benchmark_iters": 50,
+      "total_wall_s": 1.2,
+      "fps": 41.68,
+      "latency_ms": {
+        "mean": 23.98,
+        "std": 3.474,
+        "p50": 22.778,
+        "p95": 30.295,
+        "p99": 36.792
+      },
+      "pure_forward_ms": {
+        "mean": 33.391,
+        "p50": 32.433,
+        "p95": 41.663
+      },
+      "torch_vram_allocated_mb": 77.57,
+      "torch_vram_peak_mb": 98.98,
+      "gpu_energy_per_frame_j": 0.42247,
+      "telemetry": {
+        "duration_s": 1.2005439000204206,
+        "num_samples": 21,
+        "cpu_util_mean_pct": 16.43333333333333,
+        "cpu_util_peak_pct": 25.8,
+        "gpu_util_mean_pct": 60.38095238095238,
+        "gpu_util_peak_pct": 62.0,
+        "vram_used_peak_mb": 1609.73828125,
+        "gpu_power_mean_w": 17.597047619047615,
+        "gpu_power_peak_w": 17.778,
+        "gpu_energy_total_j": 21.123743691176642,
+        "gpu_temp_start_c": 58.0,
+        "gpu_temp_end_c": 58.0,
+        "gpu_temp_peak_c": 58.0,
+        "gpu_clock_mean_mhz": 885.0
+      }
+    },
+    {
+      "tier_key": "tier2_medium",
+      "model_name": "yolo11m",
+      "weights": "yolo11m.pt",
+      "role": "medium",
+      "imgsz": 640,
+      "half": true,
+      "benchmark_iters": 50,
+      "total_wall_s": 2.666,
+      "fps": 18.76,
+      "latency_ms": {
+        "mean": 53.3,
+        "std": 8.699,
+        "p50": 52.282,
+        "p95": 66.679,
+        "p99": 75.905
+      },
+      "pure_forward_ms": {
+        "mean": 118.868,
+        "p50": 93.487,
+        "p95": 293.761
+      },
+      "torch_vram_allocated_mb": 122.6,
+      "torch_vram_peak_mb": 163.12,
+      "gpu_energy_per_frame_j": 1.06856,
+      "telemetry": {
+        "duration_s": 2.6672173000406474,
+        "num_samples": 45,
+        "cpu_util_mean_pct": 49.16888888888888,
+        "cpu_util_peak_pct": 71.2,
+        "gpu_util_mean_pct": 86.06666666666666,
+        "gpu_util_peak_pct": 97.0,
+        "vram_used_peak_mb": 1684.80078125,
+        "gpu_power_mean_w": 20.02464444444444,
+        "gpu_power_peak_w": 21.273,
+        "gpu_energy_total_j": 53.42821946227167,
+        "gpu_temp_start_c": 61.0,
+        "gpu_temp_end_c": 61.0,
+        "gpu_temp_peak_c": 61.0,
+        "gpu_clock_mean_mhz": 885.0
+      }
+    },
+    {
+      "tier_key": "tier3_heavy",
+      "model_name": "yolo11x",
+      "weights": "yolo11x.pt",
+      "role": "heavyweight",
+      "imgsz": 640,
+      "half": true,
+      "benchmark_iters": 50,
+      "total_wall_s": 5.094,
+      "fps": 9.82,
+      "latency_ms": {
+        "mean": 101.845,
+        "std": 18.042,
+        "p50": 95.944,
+        "p95": 145.906,
+        "p99": 168.535
+      },
+      "pure_forward_ms": {
+        "mean": 132.999,
+        "p50": 114.415,
+        "p95": 218.495
+      },
+      "torch_vram_allocated_mb": 268.88,
+      "torch_vram_peak_mb": 341.98,
+      "gpu_energy_per_frame_j": 2.18116,
+      "telemetry": {
+        "duration_s": 5.09567950014025,
+        "num_samples": 84,
+        "cpu_util_mean_pct": 53.33571428571428,
+        "cpu_util_peak_pct": 95.7,
+        "gpu_util_mean_pct": 93.42857142857143,
+        "gpu_util_peak_pct": 99.0,
+        "vram_used_peak_mb": 1875.61328125,
+        "gpu_power_mean_w": 21.337726190476193,
+        "gpu_power_peak_w": 22.416,
+        "gpu_energy_total_j": 109.05815880729423,
+        "gpu_temp_start_c": 60.0,
+        "gpu_temp_end_c": 60.0,
+        "gpu_temp_peak_c": 60.0,
+        "gpu_clock_mean_mhz": 885.0
+      }
+    }
+  ],
+  "multi_tier_vram_residency": {
+    "num_resident_tiers": 3,
+    "weights_allocated_mb": 201.56,
+    "peak_allocated_mb": 438.18,
+    "peak_reserved_mb": 522.0,
+    "vram_budget_mb": 4096.0,
+    "fits_in_budget": true
+  }
+}
