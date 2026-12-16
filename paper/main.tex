@@ -1,0 +1,146 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+\begin{document}
+
+\title{Contention- and Content-Aware Dynamic Model Selection for Multi-Tier Edge Object Detection: A Comparative Study of Supervised Routing, Cascading, and Contextual Bandits}
+
+\author{
+  \IEEEauthorblockN{Soham Biswas}
+  \IEEEauthorblockA{Department of Computer Science and Engineering\\
+  M.Tech Research Project\\
+  Code: \url{https://github.com/SohamBiswas-09/EdgeAI}}
+}
+
+\maketitle
+
+\begin{abstract}
+Deep learning--based object detectors deployed on resource-constrained edge platforms typically rely on a single static model configuration, ignoring both intra-stream scene complexity and fluctuating hardware contention. While prior work proposes model cascades, lookup-table schedulers, and reinforcement learning (RL) controllers, few studies rigorously compare pre-inference routing, confidence-triggered cascading, supervised cost-sensitive routing, and online contextual bandits on an identical VRAM-resident detector bank while strictly accounting for monitoring and decision overheads. We design, implement, and empirically evaluate a resource-aware adaptive object detection framework over a three-tier Ultralytics YOLO11 model bank (\texttt{yolo11s}, \texttt{yolo11m}, \texttt{yolo11x}) resident simultaneously in VRAM on an NVIDIA GeForce RTX 3050 Laptop GPU (4~GB VRAM) under controlled low, medium, high, and unseen burst contention regimes. Across COCO \texttt{val2017} and zero-shot visual degradations (low-light, motion blur, fog/haze), our live end-to-end GPU experiments show that cost-sensitive supervised pre-routing preserves 97.9\% of \texttt{yolo11x} $\text{mAP}@50{:}95$ (0.5913 vs.\ 0.6039) while running $2.33\times$ faster (29.7~ms vs.\ 69.2~ms) and reducing GPU energy by 64.8\% (0.454~J vs.\ 1.292~J/frame) under low contention, and cuts GPU energy by 58.8\% under high contention. Conversely, contention-blind cascading collapses under load (291.1~ms, 3.93~J/frame), unconditional online teacher auditing backfires during spikes, and live-telemetry supervised/rule policies outperform cold-start contextual bandits without exploration regret---indicating that full Deep RL is unnecessary for per-frame model selection.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Edge intelligence, adaptive inference, dynamic model selection, object detection, hardware contention, contextual bandits, energy-aware computing.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Real-time object detection is a core building block for edge vision workloads including autonomous driving, aerial surveillance, and smart-city monitoring. Conventional deployments execute a single static neural network on every frame, forcing an unfavorable trade-off: provisioning a heavyweight detector wastes latency and battery energy on sparse frames, whereas provisioning a lightweight detector degrades accuracy on crowded, small-object, or visually degraded scenes.
+
+Simultaneously, shared edge devices rarely execute object detection in isolation. Co-located workloads (encoding, tracking, sensor fusion, or OS background tasks) create time-varying GPU/CPU contention that can inflate inference latency by $2$--$3\times$ and violate tail-latency (P95) service-level objectives (SLOs).
+
+We investigate the falsifiable research question: \emph{Can a resource-aware adaptive inference policy dynamically select among lightweight, medium, and heavyweight object detectors to preserve detection quality while minimizing end-to-end latency and GPU energy consumption under changing hardware contention?} Our contributions are:
+\begin{enumerate}
+  \item \textbf{Hardware-Grounded Tiering \& VRAM Residency Audit:} We show empirically that batch-1 kernel-launch overhead makes \texttt{yolo11n} Pareto-dominated by \texttt{yolo11s} on an RTX 3050 Laptop GPU, motivating a VRAM-resident \{\texttt{yolo11s}, \texttt{yolo11m}, \texttt{yolo11x}\} bank (522~MB peak reserved VRAM).
+  \item \textbf{Pre-Inference vs.\ Post-Tier-1 Signal Audit:} We quantify Spearman rank correlations of sub-2~ms zero-DNN features against post-Tier-1 confidence signals and show why contention-blind cascading still fails under high contention.
+  \item \textbf{Overhead-Inclusive Policy Comparison \& RL Parsimony Audit:} Across 5-seed contention benchmarks, a 1,200-frame non-stationary unseen-spike stream, and live end-to-end GPU execution with zero-shot visual degradations, we establish where supervised routing, rule heuristics, and \texttt{LinUCB} bandits excel and why full Deep RL is unjustified.
+\end{enumerate}
+
+\section{Related Work}
+\textbf{Dynamic Networks and Early Exiting:} Han et al.~\cite{han2022dynamic} survey dynamic neural architectures. BranchyNet~\cite{teerapittayanon2016branchynet} and MSDNet~\cite{huang2018msdnet} attach early-exit heads to classification backbones, while LegoDNN~\cite{han2021legodnn} scales mobile vision models at block granularity. Multi-tier model selection avoids re-architecting multi-scale detection necks by routing across pretrained detectors.
+
+\textbf{Cascaded and Content-Aware Video Analytics:} NoScope~\cite{kang2017noscope} and AppealNet~\cite{li2021appealnet} cascade lightweight models before heavy detectors or cloud offloading, while Chameleon~\cite{jiang2018chameleon}, Reducto~\cite{li2020reducto}, and Remix~\cite{jiang2021remix} adapt resolution, frame filtering, or spatial partitioning.
+
+\textbf{Resource-Aware Edge Inference:} DeepDecision~\cite{ran2018deepdecision} and CASVA~\cite{zhang2022casva} optimize edge-cloud streaming under network dynamics; ALERT~\cite{wan2020alert}, ApproxDet~\cite{xu2020approxdet}, and AxiomVision~\cite{dai2024axiomvision} adapt models to contention, timeliness, or camera perspective. Our study directly isolates pre-inference routing vs.\ cascading and supervised vs.\ contextual bandit policies on an identical VRAM-resident detector bank with full overhead accounting.
+
+\section{System Architecture and Formulation}
+Our modular framework comprises: (1) a \textbf{Pre-Inference Analyzer} operating on a $128\times 96$ grayscale CPU image to extract 12 zero-DNN visual complexity features (Canny edge density, $4\times 4$ grid edge variance/active ratio, Sobel gradients, log-Laplacian variance, 64-bin Shannon entropy, brightness, contrast, geometry, and optional motion) in 1.58~ms mean; (2) an \textbf{Asynchronous Resource Monitor} polling NVML and \texttt{psutil} at 20~Hz with 0.00047~ms mean snapshot read time and trapezoidal GPU energy integration $E = \int P(t)\,dt$; (3) an \textbf{Adaptive Decision Engine}; (4) a \textbf{VRAM-Resident 3-Tier YOLO11 Engine}; and (5) a \textbf{Controlled GPU/CPU Contention Harness}.
+
+For frame $i$ under contention $c$, selecting tier $k \in \{0,1,2\}$ incurs total latency $L_{\text{total}}(k;i,c) = L_{\text{analyze}}(i) + L_{\text{decide}}(i) + L_{\text{infer}}(k;i,c)$ (with double-execution $L_0+L_k$ and $E_0+E_k$ honestly charged for cascaded escalation). We optimize the normalized multi-objective utility with a Lagrangian SLO hinge:
+\begin{equation}
+U(k;i,c) = \alpha Q_k(i) - \beta \frac{L_{\text{total}}}{L_{\max}} - \gamma \frac{E_k(c)}{E_{\text{ref}}} - \lambda_{\text{slo}} \max\!\left(0, \frac{L_{\text{total}} - L_{\max}}{L_{\max}}\right).
+\end{equation}
+We compare Fixed Tiers (\texttt{E1}, \texttt{E2b}, \texttt{E2}), \texttt{Random\_Stratified}, \texttt{Resource\_Only}, \texttt{Content\_Only\_Cascade}, Rule-Based Joint (\texttt{E3}), Cost-Sensitive Supervised LightGBM (\texttt{E4-PreRoute} and \texttt{E4-HybridCascade}, using C++ \texttt{booster\_.predict()}), Disjoint \texttt{LinUCB} / Discounted \texttt{D-LinUCB} (\texttt{E5a}, $O(d^2)$ Sherman-Morrison updates in 0.05~ms), and an Offline Hindsight \texttt{Oracle}.
+
+\section{Experimental Results}
+All experiments ran on an NVIDIA GeForce RTX 3050 Laptop GPU (4095.5~MB VRAM, 72.7~W cap, CUDA 12.4, PyTorch 2.6.0, Ultralytics 8.4.230) on COCO \texttt{val2017}~\cite{lin2014coco}, explicitly distinguishing laptop contention emulation from native embedded SoCs.
+
+\subsection{Tier Selection \& Static COCO Baselines}
+Benchmarking six YOLO11 candidates revealed \texttt{yolo11n@320} (27.7~ms) and \texttt{yolo11n@640} (26.5~ms) are launch-overhead-bound and no faster than \texttt{yolo11s@640} (24.0~ms). Locking \{\texttt{yolo11s}, \texttt{yolo11m}, \texttt{yolo11x}\} yielded a steep staircase (24.0 $\rightarrow$ 53.3 $\rightarrow$ 101.8~ms; 0.422 $\rightarrow$ 1.069 $\rightarrow$ 2.181~J/frame) fitting in 522~MB peak reserved VRAM. On 500 COCO images (Table~\ref{tab:coco_static}), large-object AP saturates at Tier 2 (0.740 vs.\ 0.745), whereas small-object AP gains +11.3 points (0.291 $\rightarrow$ 0.404).
+
+\begin{table}[t]
+\centering
+\caption{Full Official COCO \texttt{val2017} Static Baseline ($n=5{,}000$, RTX 3050, FP16)}
+\label{tab:coco_static}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+Model & $\text{mAP}_{50:95}$ & $\text{mAP}_{50}$ & $\text{AP}_S$ & $\text{AP}_L$ & Mean/P95 (ms) & Energy (J) \\
+\midrule
+\texttt{yolo11s} & 0.4564 & 0.6230 & 0.2782 & 0.6252 & 23.9 / 30.4 & 0.547 \\
+\texttt{yolo11m} & 0.5058 & 0.6728 & 0.3341 & 0.6639 & 26.7 / 39.0 & 1.343 \\
+\texttt{yolo11x} & 0.5355 & 0.7031 & 0.3689 & 0.6916 & 35.3 / 45.2 & 2.431 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pre-Inference vs.\ Post-Tier-1 Signals \& Contention Pareto}
+Across all 5,000 COCO \texttt{val2017} images, Tier 1 is within 0.01 F1@50 of Tier 3 on 54.6\% of frames, while zero-DNN pre-inference extraction takes only 0.95~ms mean (1.21~ms P95). Post-Tier-1 confidence correlates $4\times$ more strongly with $Q_1$ ($\rho=+0.592$, $\rho(\text{gain}_{T3})=-0.264$) than zero-DNN features ($\rho=-0.144$, Fig.~\ref{fig:corr}), yet 5-seed contention experiments (Fig.~\ref{fig:pareto}) prove \texttt{Content\_Only\_Cascade} still collapses under high contention (134.3~ms mean, 200.5~ms P95, 65.0\% SLO violations, 3.88~J, $U=-0.1111$). Resource-aware policies reduce high-contention SLO violations to 3.9--5.6\% and cut GPU energy by 61--63\% (4.70 $\rightarrow$ 1.75--1.83~J).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/fig2_complexity_correlations.png}
+\caption{Spearman rank correlations of zero-DNN pre-inference features vs.\ post-Tier-1 confidence features across all 5,000 COCO \texttt{val2017} images.}
+\label{fig:corr}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/fig1_pareto_frontiers.png}
+\caption{5-seed Accuracy--Latency and Accuracy--Energy trade-offs across low, medium, and high contention (all overheads and cascade penalties included).}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{Online Bandits, Unseen Spikes \& RL Parsimony Verdict}
+On the 1,200-frame non-stationary stream (\texttt{low} $\rightarrow$ unseen \texttt{severe\_spike} $\rightarrow$ \texttt{medium} $\rightarrow$ \texttt{high}, Fig.~\ref{fig:bandit}), \texttt{E5a\_LinUCB\_Full} ($U=+0.1401$, 0.050~ms decide) outperforms \texttt{E4\_Supervised\_StaleCost} ($+0.1187$). However, \texttt{E3\_Rule\_Joint} ($+0.1530$) and \texttt{E4\_Supervised\_LiveCost} ($+0.1479$) beat cold-start bandits by avoiding exploration regret during 300-frame shifts, while unconditional 10\% Tier-3 auditing ($+0.0316$) backfires under spikes. Consequently, sample-hungry Deep RL (PPO/DQN) is not justified for per-frame routing.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/fig3_nonstationary_phases.png}
+\caption{Per-phase utility across the 1,200-frame non-stationary contention stream including an unseen severe spike (5-seed mean).}
+\label{fig:bandit}
+\end{figure}
+
+\subsection{Live End-to-End GPU \& Zero-Shot Domain Shifts}
+In live VRAM-resident execution on 100 strictly held-out COCO images (Table~\ref{tab:live_e2e}, Fig.~\ref{fig:live}), \texttt{E4\_Supervised\_PreRoute} preserves 97.9\% of \texttt{yolo11x} $\text{mAP}@50{:}95$ at $2.33\times$ lower latency and 64.8\% lower GPU energy under low contention, and cuts energy by 58.8\% under high contention. Across unseen \texttt{low\_light}, \texttt{motion\_blur}, and \texttt{fog\_haze} degradations, \texttt{E3} and \texttt{E4} save 47--59\% GPU energy vs.\ \texttt{yolo11x} while outperforming \texttt{yolo11s}.
+
+\begin{table}[t]
+\centering
+\caption{Live VRAM-Resident RTX 3050 End-to-End Validation (100 Held-Out Images)}
+\label{tab:live_e2e}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Live Low Contention}} & \multicolumn{2}{c}{\textbf{Live High Contention}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+Policy & $\text{mAP}_{50:95}$ & Lat (ms) / E (J) & $\text{mAP}_{50:95}$ & Lat (ms) / E (J) \\
+\midrule
+\texttt{E1 (yolo11s)} & 0.5505 & 53.4 / 0.772 & 0.5505 & 70.8 / 1.369 \\
+\texttt{E2b (yolo11m)} & 0.6073 & 47.4 / 0.759 & 0.6073 & 161.7 / 3.213 \\
+\texttt{E2 (yolo11x)} & 0.6039 & 69.2 / 1.292 & 0.6039 & 248.0 / 5.373 \\
+\texttt{E3\_Rule\_Joint} & 0.6025 & 33.7 / 0.575 & 0.5662 & 172.5 / 3.464 \\
+\textbf{\texttt{E4\_PreRoute}} & \textbf{0.5913} & \textbf{29.7 / 0.454} & \textbf{0.5564} & \textbf{110.2 / 2.215} \\
+\texttt{E5a\_LinUCB} & 0.5530 & 31.5 / 0.457 & 0.5910 & 156.3 / 3.136 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/fig4_live_e2e_domain_shift.png}
+\caption{Live RTX 3050 GPU energy under low/high contention (left) and zero-shot $\text{mAP}@50{:}95$ under unseen visual degradations (right).}
+\label{fig:live}
+\end{figure}
+
+\section{Limitations and Conclusion}
+Our study uses laptop-based GPU contention emulation with GPU-only NVML power telemetry rather than native 7--15~W embedded silicon (e.g., Jetson Orin Nano) and evaluates synthetic visual shifts alongside COCO \texttt{val2017}; extending to BDD100K~\cite{yu2020bdd100k}, VisDrone~\cite{zhu2022visdrone}, and contention-gated online auditing remains future work. Overall, hardware-grounded multi-tier pre-routing paired with asynchronous telemetry achieves $2.25$--$2.33\times$ speedups and 58.8--64.8\% GPU energy savings with minimal accuracy loss, while avoiding the collapse of contention-blind cascades and the unnecessary complexity of Deep RL.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

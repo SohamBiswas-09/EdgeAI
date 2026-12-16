@@ -113,3 +113,19 @@ All 3 tiers (`yolo11s`, `yolo11m`, `yolo11x`) remained simultaneously resident i
 - `fig2_complexity_correlations.png` — Pre-inference vs. Post-Tier-1 Spearman rank correlations
 - `fig3_nonstationary_phases.png` — Per-phase utility across `low` → `unseen_severe_spike` → `medium` → `high`
 - `fig4_live_e2e_domain_shift.png` — Live RTX 3050 energy under contention + zero-shot visual domain shift mAP
+
+---
+
+## v1.1 Extension — Full Official 5,000-Image COCO `val2017` Scale-Up & IEEEtran LaTeX (`v1.1-full-coco5000-ieee-latex`)
+
+### Full 5,000-Image Static Baseline (RTX 3050 Boost Clocks ~1950 MHz, FP16)
+| Tier | Model | `mAP@50:95` | `mAP@50` | `AP_small` | `AP_large` | Mean/P95 Lat (ms) | GPU Energy (J/frame) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Tier 1 | `yolo11s` | 0.4564 | 0.6230 | 0.2782 | 0.6252 | 23.9 / 30.4 | 0.547 |
+| Tier 2 | `yolo11m` | 0.5058 | 0.6728 | 0.3341 | 0.6639 | 26.7 / 39.0 | 1.343 (2.46×) |
+| Tier 3 | `yolo11x` | 0.5355 | 0.7031 | 0.3689 | 0.6916 | 35.3 / 45.2 | 2.431 (4.45×) |
+
+- **Pre-Inference Overhead ($n=5,000$):** `0.95 ms` mean / `1.21 ms` P95 (`under_2ms_p95: true`).
+- **5-Seed Contention Study ($n=5,000$):** Confirmed `Content_Only_Cascade` collapses under `high` contention (65.0% SLO violations, `U = -0.1111`), while resource-aware policies hold SLO violations to `3.9–5.6%` and cut GPU energy by 61–63%.
+- **5-Seed Non-Stationary Bandit Study ($n=5,000$):** `E3_Rule_Joint` (`+0.3227`) topped non-Oracle utility; `E5a_DLinUCB_Full` (`+0.3179`, `0.034 ms`) beat stationary `E5a_LinUCB_Full` (`+0.3169`) and stale `E4` (`+0.3106`).
+- **IEEEtran LaTeX Package:** Added `paper/main.tex`, `paper/references.bib` (17 verified BibTeX entries), and regenerated all 300-DPI figures from the full 5,000-image results.

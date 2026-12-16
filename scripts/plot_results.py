@@ -23,7 +23,8 @@ FIG_DIR = Path("results/figures")
 
 
 def plot_fig1_pareto() -> None:
-    df = pd.read_csv("results/month3_pareto_summary.csv")
+    src = Path("results/full5000_month3_pareto_summary.csv")
+    df = pd.read_csv(src if src.exists() else "results/month3_pareto_summary.csv")
     bal = df[df["operating_point"] == "balanced"]
 
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), dpi=300)
@@ -73,7 +74,9 @@ def plot_fig1_pareto() -> None:
 
 
 def plot_fig2_correlations() -> None:
-    data = json.loads(Path("results/month2_complexity_correlation.json").read_text(encoding="utf-8"))
+    src = Path("results/full5000_complexity_correlation.json")
+    path = src if src.exists() else Path("results/month2_complexity_correlation.json")
+    data = json.loads(path.read_text(encoding="utf-8"))
     pre = data["pre_inference_spearman"]
     post = data["post_tier1_spearman"]
 
@@ -104,7 +107,7 @@ def plot_fig2_correlations() -> None:
     ax.set_yticks(y)
     ax.set_yticklabels(labels, fontsize=8.5)
     ax.invert_yaxis()
-    ax.set_xlabel("Spearman Rank Correlation (COCO val2017, n=500)")
+    ax.set_xlabel("Spearman Rank Correlation (COCO val2017, n=5,000)")
     ax.set_title("Pre-Inference (Zero-DNN) vs. Post-Tier-1 Complexity Signal Strength", fontsize=11, fontweight="bold")
     ax.grid(True, axis="x", linestyle="--", alpha=0.4)
     ax.legend(fontsize=8.5, loc="lower right")
@@ -114,7 +117,8 @@ def plot_fig2_correlations() -> None:
 
 
 def plot_fig3_nonstationary() -> None:
-    df = pd.read_csv("results/month4_bandit_summary.csv")
+    src = Path("results/full5000_month4_bandit_summary.csv")
+    df = pd.read_csv(src if src.exists() else "results/month4_bandit_summary.csv")
     keep = [
         "Oracle_UpperBound",
         "E3_Rule_Joint",

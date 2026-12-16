@@ -1,0 +1,141 @@
+{
+  "timestamp_utc": "2026-12-16T16:14:55.639864+00:00",
+  "config_path": "configs\\tiers.yaml",
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "num_images": 5000,
+  "seed": 42,
+  "tiers": [
+    {
+      "tier_key": "tier1_light",
+      "model_name": "yolo11s",
+      "num_images": 5000,
+      "coco_metrics": {
+        "mAP_50_95": 0.45635,
+        "mAP_50": 0.62301,
+        "mAP_75": 0.49297,
+        "AP_small": 0.27824,
+        "AP_medium": 0.50173,
+        "AP_large": 0.62519,
+        "AR_100": 0.61654
+      },
+      "mean_frame_f1_50": 0.71023,
+      "mean_frame_precision": 0.76042,
+      "mean_frame_recall": 0.71324,
+      "total_wall_s": 170.036,
+      "fps_infer_only": 41.76,
+      "latency_ms": {
+        "mean": 23.947,
+        "std": 10.354,
+        "p50": 23.426,
+        "p95": 30.405,
+        "p99": 40.031
+      },
+      "torch_vram_peak_mb": 89.71,
+      "gpu_energy_per_frame_j": 0.54664,
+      "telemetry": {
+        "duration_s": 170.0365772999994,
+        "num_samples": 2724,
+        "cpu_util_mean_pct": 17.887628487518352,
+        "cpu_util_peak_pct": 66.2,
+        "gpu_util_mean_pct": 33.56497797356828,
+        "gpu_util_peak_pct": 54.0,
+        "vram_used_peak_mb": 753.3125,
+        "gpu_power_mean_w": 16.072690895741555,
+        "gpu_power_peak_w": 17.763,
+        "gpu_energy_total_j": 2733.199831013639,
+        "gpu_temp_start_c": 50.0,
+        "gpu_temp_end_c": 54.0,
+        "gpu_temp_peak_c": 59.0,
+        "gpu_clock_mean_mhz": 1177.3773861967695
+      }
+    },
+    {
+      "tier_key": "tier2_medium",
+      "model_name": "yolo11m",
+      "num_images": 5000,
+      "coco_metrics": {
+        "mAP_50_95": 0.50579,
+        "mAP_50": 0.67275,
+        "mAP_75": 0.55045,
+        "AP_small": 0.33405,
+        "AP_medium": 0.56023,
+        "AP_large": 0.66391,
+        "AR_100": 0.66087
+      },
+      "mean_frame_f1_50": 0.73893,
+      "mean_frame_precision": 0.77818,
+      "mean_frame_recall": 0.74733,
+      "total_wall_s": 153.246,
+      "fps_infer_only": 37.42,
+      "latency_ms": {
+        "mean": 26.722,
+        "std": 8.403,
+        "p50": 26.107,
+        "p95": 39.022,
+        "p99": 50.446
+      },
+      "torch_vram_peak_mb": 151.7,
+      "gpu_energy_per_frame_j": 1.34283,
+      "telemetry": {
+        "duration_s": 153.24642510000012,
+        "num_samples": 2451,
+        "cpu_util_mean_pct": 18.760465116279068,
+        "cpu_util_peak_pct": 71.7,
+        "gpu_util_mean_pct": 45.58302733578132,
+        "gpu_util_peak_pct": 62.0,
+        "vram_used_peak_mb": 874.0,
+        "gpu_power_mean_w": 43.80078580171359,
+        "gpu_power_peak_w": 52.447,
+        "gpu_energy_total_j": 6714.1597387464035,
+        "gpu_temp_start_c": 53.0,
+        "gpu_temp_end_c": 64.0,
+        "gpu_temp_peak_c": 66.0,
+        "gpu_clock_mean_mhz": 1961.2456140350878
+      }
+    },
+    {
+      "tier_key": "tier3_heavy",
+      "model_name": "yolo11x",
+      "num_images": 5000,
+      "coco_metrics": {
+        "mAP_50_95": 0.53553,
+        "mAP_50": 0.70311,
+        "mAP_75": 0.58351,
+        "AP_small": 0.36886,
+        "AP_medium": 0.58628,
+        "AP_large": 0.69159,
+        "AR_100": 0.68479
+      },
+      "mean_frame_f1_50": 0.76018,
+      "mean_frame_precision": 0.78811,
+      "mean_frame_recall": 0.77414,
+      "total_wall_s": 195.468,
+      "fps_infer_only": 28.35,
+      "latency_ms": {
+        "mean": 35.278,
+        "std": 9.755,
+        "p50": 33.693,
+        "p95": 45.161,
+        "p99": 61.332
+      },
+      "torch_vram_peak_mb": 323.18,
+      "gpu_energy_per_frame_j": 2.43067,
+      "telemetry": {
+        "duration_s": 195.46794489999957,
+        "num_samples": 3127,
+        "cpu_util_mean_pct": 18.77435241445475,
+        "cpu_util_peak_pct": 80.0,
+        "gpu_util_mean_pct": 68.55964182922929,
+        "gpu_util_peak_pct": 86.0,
+        "vram_used_peak_mb": 1048.515625,
+        "gpu_power_mean_w": 62.171470099136556,
+        "gpu_power_peak_w": 87.823,
+        "gpu_energy_total_j": 12153.34835103057,
+        "gpu_temp_start_c": 57.0,
+        "gpu_temp_end_c": 68.0,
+        "gpu_temp_peak_c": 72.0,
+        "gpu_clock_mean_mhz": 1952.5852254557083
+      }
+    }
+  ]
+}
