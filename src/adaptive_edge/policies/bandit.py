@@ -137,7 +137,7 @@ class DiscountedLinUCBPolicy(LinUCBPolicy):
 
 __all__ = [
     "PRE_INFERENCE_COLS",
-    "extract_bandit_context",
-    "LinUCBPolicy",
     "DiscountedLinUCBPolicy",
+    "LinUCBPolicy",
+    "extract_bandit_context",
 ]

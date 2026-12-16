@@ -12,7 +12,7 @@ import gc
 import json
 import os
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -126,7 +126,7 @@ def main() -> None:
         }
 
     out = {
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "timestamp_utc": datetime.now(UTC).isoformat(),
         "iters": args.iters,
         "tier_keys": tier_keys,
         "cost_models": cost_models,

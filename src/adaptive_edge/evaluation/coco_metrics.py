@@ -85,8 +85,8 @@ def compute_frame_quality(
     p_cats = pred_cat_ids[keep]
     p_confs = pred_confs[keep]
 
-    num_gt = int(len(gt_boxes_xyxy))
-    num_pred = int(len(p_boxes))
+    num_gt = len(gt_boxes_xyxy)
+    num_pred = len(p_boxes)
 
     if num_pred > 0:
         order = np.argsort(-p_confs)

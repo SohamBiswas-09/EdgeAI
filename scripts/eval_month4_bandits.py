@@ -25,7 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -304,7 +304,7 @@ def main() -> None:
     out_df.to_csv(args.out_csv, index=False)
 
     payload = {
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "timestamp_utc": datetime.now(UTC).isoformat(),
         "stream_length": 1200,
         "phases": ["low", "unseen_severe_spike", "medium", "high"],
         "num_seeds": len(seeds),

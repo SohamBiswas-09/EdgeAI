@@ -10,7 +10,7 @@ import json
 import os
 import platform
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 os.environ.setdefault("YOLO_CONFIG_DIR", str(Path("results/.ultralytics").resolve()))
@@ -26,7 +26,7 @@ from adaptive_edge.monitors import AsyncResourceMonitor
 def main() -> None:
     cuda_available = torch.cuda.is_available()
     manifest: dict[str, object] = {
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "timestamp_utc": datetime.now(UTC).isoformat(),
         "os": platform.platform(),
         "python_version": platform.python_version(),
         "cpu_physical_cores": psutil.cpu_count(logical=False),

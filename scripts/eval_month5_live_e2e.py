@@ -15,9 +15,10 @@ import argparse
 import json
 import os
 import time
-from datetime import datetime, timezone
+from collections.abc import Callable
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 os.environ.setdefault("YOLO_CONFIG_DIR", str(Path("results/.ultralytics").resolve()))
 
@@ -323,7 +324,7 @@ def main() -> None:
     args.out_e2e.write_text(
         json.dumps(
             {
-                "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+                "timestamp_utc": datetime.now(UTC).isoformat(),
                 "eval_images": len(clean_cache),
                 "results": e2e_results,
             },
@@ -334,7 +335,7 @@ def main() -> None:
     args.out_shift.write_text(
         json.dumps(
             {
-                "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+                "timestamp_utc": datetime.now(UTC).isoformat(),
                 "eval_images": len(clean_cache),
                 "results": shift_results,
             },

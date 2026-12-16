@@ -15,7 +15,7 @@ import gc
 import json
 import os
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -31,7 +31,10 @@ from pycocotools.cocoeval import COCOeval
 from tqdm import tqdm
 from ultralytics import YOLO
 
-from adaptive_edge.evaluation.coco_metrics import COCO80_TO_COCO91, compute_frame_quality
+from adaptive_edge.evaluation.coco_metrics import (
+    COCO80_TO_COCO91,
+    compute_frame_quality,
+)
 from adaptive_edge.monitors import AsyncResourceMonitor
 
 
@@ -288,7 +291,7 @@ def main() -> None:
         img_ids = all_img_ids
 
     report: dict[str, Any] = {
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "timestamp_utc": datetime.now(UTC).isoformat(),
         "config_path": str(args.config),
         "gpu_name": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU",
         "num_images": len(img_ids),

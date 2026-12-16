@@ -12,7 +12,7 @@ import gc
 import json
 import os
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -232,7 +232,7 @@ def main() -> None:
     poll_hz = float(exp_cfg.get("nvml_poll_hz", 20.0))
 
     results: dict[str, Any] = {
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "timestamp_utc": datetime.now(UTC).isoformat(),
         "config_path": str(args.config),
         "gpu_name": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU",
         "experiment": exp_cfg,

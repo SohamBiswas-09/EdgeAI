@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -134,7 +134,7 @@ def main() -> None:
     t3_big_gain_pct = float(np.mean(joined["gain_t3_vs_t1"] >= 0.10) * 100.0)
 
     report = {
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "timestamp_utc": datetime.now(UTC).isoformat(),
         "num_images": len(joined),
         "extract_latency_ms": {
             "mean": round(float(np.mean(ext_arr)), 4),
